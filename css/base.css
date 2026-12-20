@@ -1,0 +1,47 @@
+/* ============ SANDGLASS — palette & foundations ============ */
+:root{
+  --bg0:#0f0c09; --bg1:#17120d;
+  --surface:rgba(28,22,15,.72); --surface2:rgba(38,30,20,.85);
+  --line:rgba(232,201,135,.14); --line2:rgba(232,201,135,.26);
+  --text:#f2ead9; --muted:#b3a68c; --faint:#8a7d64;
+  --brass:#8a6a3f; --brass-hi:#e8c987; --brass-dk:#4a3820;
+  --accent:#ff9d2e; --sand-hi:#ffd98a; --sand-mid:#ffb347;
+  --aurB:#2a4a44;
+  --success:#7fd66b; --warn:#ffc857; --danger:#ff6b5e; --info:#6db4ff;
+  --disp:"Fraunces",Georgia,serif;
+  --ui:"Space Grotesk",system-ui,sans-serif;
+  --mono:"Spline Sans Mono",ui-monospace,Menlo,monospace;
+}
+body[data-atmo="dusk"]{ --bg0:#150d11; --bg1:#1e1119; --surface:rgba(34,22,30,.72); --surface2:rgba(46,30,40,.85); --aurB:#4a2a44; }
+body[data-atmo="abyss"]{ --bg0:#0a0f14; --bg1:#0e1620; --surface:rgba(20,28,38,.72); --surface2:rgba(28,38,52,.85); --aurB:#1e3a5c; --line:rgba(160,200,235,.14); --line2:rgba(160,200,235,.26); }
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{height:100%}
+body{
+  min-height:100vh; font-family:var(--ui); color:var(--text);
+  background:linear-gradient(160deg,var(--bg0),var(--bg1) 55%,var(--bg0));
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+::selection{background:color-mix(in srgb,var(--accent) 40%,transparent)}
+
+/* custom scrollbars, in the instrument's own brass */
+*{scrollbar-width:thin; scrollbar-color:var(--brass) transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:linear-gradient(var(--brass),var(--brass-dk));border-radius:8px;border:2px solid var(--bg0)}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--accent),var(--brass))}
+
+/* layered atmosphere */
+.aurora{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;mix-blend-mode:screen}
+.a1{width:56vmax;height:56vmax;left:-14vmax;top:-20vmax;opacity:.5;
+    background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 34%,transparent),transparent 70%);
+    animation:drift1 26s ease-in-out infinite alternate}
+.a2{width:48vmax;height:48vmax;right:-16vmax;bottom:-18vmax;opacity:.55;
+    background:radial-gradient(closest-side,var(--aurB),transparent 70%);
+    animation:drift2 32s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(9vmax,7vmax) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-8vmax,-6vmax) scale(1.08)}}
+.grainOverlay{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(0,0,0,.5))}
