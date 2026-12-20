@@ -1,0 +1,28 @@
+@media (max-height:760px) and (min-width:1021px){
+  .glass-btn{height:min(47vh,520px)}
+  .time{font-size:clamp(44px,6.4vh,64px)}
+  .hints{display:none}
+}
+@media (max-width:1020px){
+  body{overflow-y:auto}
+  .app{height:auto}
+  main{grid-template-columns:1fr}
+  .stage{padding:16px 14px 22px;overflow:visible}
+  .glass-btn{height:min(50vh,460px)}
+  .rail{overflow:visible;padding:0 14px 30px}
+  .hints{display:none}
+  .phase-chip{min-width:0}
+  .chip-track{display:none}
+}
+@media (max-width:560px){
+  .brand small{display:none}
+  .chip-txt small{display:none}
+  .topbar{padding:10px 14px;gap:10px}
+  .sound-lbl{display:none}
+  .time{font-size:50px}
+  .main-btn{min-width:170px;padding:13px 18px;font-size:14px}
+  .controls{flex-wrap:wrap;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
